@@ -14,6 +14,9 @@ RED = (200, 0, 0)
 GREEN = (0, 200, 0)
 BLACK = (0, 0, 0)
 
+# Background
+background = pygame.image.load("MarioBackgroundPNG.png")
+
 # Paddle
 paddle = pygame.Rect(WIDTH //2 - 60, HEIGHT - 300, 120, 15)
 paddle_speed = 7
@@ -29,4 +32,29 @@ brick_width = 80
 bricks_height = 30
 bricks = []
 
-for row in range(bricks_row):
+for row in range(brick_rows):
+    for col in range(bricks_cols):
+        brick = pygame.Rect(col * (brick_width + 10) + 35, row * (bricks_height + 10) + 50, brick_width, bricks_height)
+        bricks.append(brick)
+
+# Fonts
+font = pygame.font.SysFont(None, 48)
+score_font = pygame.font.SysFont(None, 36)
+
+# Game state
+win = False
+game_over = False
+score = 0
+
+# Game loop
+while True:
+    screen.fill(BLACK)
+    screen.blit(background, (0, 0))
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.quit()
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and paddle.left
